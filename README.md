@@ -58,7 +58,7 @@ cp users.json apps/api/data/users.json
 npx nx serve api
 ```
 
-API runs at: `http://localhost:3000/api`
+API runs at: `http://localhost:3000`
 
 ### Start the Frontend
 
@@ -76,16 +76,16 @@ Open two terminal windows and run one command in each.
 
 ## API Endpoints
 
-| Method | Endpoint         | Description          |
-|--------|------------------|----------------------|
-| GET    | /api/users       | Returns all users    |
-| GET    | /api/users/:id   | Returns user by ID   |
-| POST   | /api/users       | Creates a new user   |
+| Method | Endpoint     | Description          |
+|--------|--------------|----------------------|
+| GET    | /users       | Returns all users    |
+| GET    | /users/:id   | Returns user by ID   |
+| POST   | /users       | Creates a new user   |
 
 ### Example POST Request
 
 ```bash
-curl -X POST http://localhost:3000/api/users \
+curl -X POST http://localhost:3000/users \
   -H "Content-Type: application/json" \
   -d '{
     "firstName": "John",
@@ -103,7 +103,7 @@ curl -X POST http://localhost:3000/api/users \
 
 ### Backend (NestJS)
 - RESTful API with 3 endpoints
-- Zod validation on `POST /api/users`
+- Zod validation on `POST /users`
 - Conditional role-based validation (see below)
 - In-memory storage with file persistence to `apps/api/data/users.json`
 - Simple write queue to prevent race conditions
@@ -113,7 +113,7 @@ curl -X POST http://localhost:3000/api/users \
 - Material 3 custom theme with brand colors
 - Sticky top navigation bar
 - **User List**: Material table with pagination (25/page) and full-name search
-- **User Details**: Dialog showing full user info loaded from `GET /api/users/:id`
+- **User Details**: Dialog showing full user info loaded from `GET /users/:id`
 - **User Create**: Reactive form with live Zod validation and snackbar feedback
 - **Smiley**: Pure CSS responsive smiley face at `/smiley` (no images or SVGs)
 
