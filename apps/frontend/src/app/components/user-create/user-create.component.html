@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>Create New User</h2>
+
+<mat-dialog-content [formGroup]="form">
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" />
+      @if (getError('firstName')) {
+      <mat-error>{{ getError('firstName') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" />
+      @if (getError('lastName')) {
+      <mat-error>{{ getError('lastName') }}</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" type="email" />
+    @if (getError('email')) {
+    <mat-error>{{ getError('email') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Role</mat-label>
+    <mat-select formControlName="role">
+      <mat-option value="viewer">Viewer</mat-option>
+      <mat-option value="editor">Editor</mat-option>
+      <mat-option value="admin">Admin</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Phone Number</mat-label>
+    <input matInput formControlName="phoneNumber" />
+    @if (selectedRole === 'admin') {
+    <mat-hint>Required for Admin</mat-hint>
+    } @if (selectedRole === 'editor') {
+    <mat-hint>Required for Editor</mat-hint>
+    } @if (getError('phoneNumber')) {
+    <mat-error>{{ getError('phoneNumber') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Birth Date</mat-label>
+    <input matInput formControlName="birthDate" type="date" />
+    @if (selectedRole === 'admin') {
+    <mat-hint>Required for Admin</mat-hint>
+    } @if (getError('birthDate')) {
+    <mat-error>{{ getError('birthDate') }}</mat-error>
+    }
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="submit()"
+    [disabled]="loading"
+  >
+    @if (loading) {
+    <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+    <span>Create</span>
+    }
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,48 @@
+.dialog-container {
+  min-width: 400px;
+  padding: 8px;
+}
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .label {
+    font-weight: 500;
+    color: #666;
+    min-width: 100px;
+  }
+
+  .value {
+    color: #333;
+    text-align: right;
+  }
+}
+
+.role-badge {
+  &.admin {
+    background-color: #fce4ec;
+    color: #c2185b;
+  }
+  &.editor {
+    background-color: #e3f2fd;
+    color: #1565c0;
+  }
+  &.viewer {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+}

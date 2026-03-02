@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="header">
+    <h1>Users</h1>
+    <button mat-raised-button color="primary" (click)="openCreateForm()">
+      + Add User
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search by name</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="applyFilter()"
+      placeholder="e.g. John Doe"
+    />
+  </mat-form-field>
+
+  @if (loading) {
+
+  <div class="spinner-wrapper">
+    <mat-spinner></mat-spinner>
+  </div>
+  } @else {
+  <mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef>ID</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.id }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-cell *matCellDef="let user"
+        >{{ user.firstName }} {{ user.lastName }}</mat-cell
+      >
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+      <mat-cell *matCellDef="let user">{{ user.email }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="role">
+      <mat-header-cell *matHeaderCellDef>Role</mat-header-cell>
+      <mat-cell *matCellDef="let user">
+        <mat-chip class="role-badge" [ngClass]="user.role">{{
+          user.role
+        }}</mat-chip>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      (click)="openDetails(row)"
+      class="clickable-row"
+    ></mat-row>
+  </mat-table>
+  }
+
+  <mat-paginator
+    [pageSize]="25"
+    [pageSizeOptions]="[25, 50, 100]"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

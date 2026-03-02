@@ -1,0 +1,20 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+
+  .spacer {
+    flex: 1;
+  }
+
+  a {
+    margin: 0 0.5rem;
+    color: #ddd;
+    &.active {
+      color: inherit;
+    }
+  }
+}
